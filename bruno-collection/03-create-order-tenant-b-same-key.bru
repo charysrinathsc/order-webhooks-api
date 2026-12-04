@@ -1,0 +1,25 @@
+meta {
+  name: 03 Create Order Tenant B Same Idempotency Key
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}{{apiPrefix}}/orders
+  body: json
+  auth: none
+}
+
+headers {
+  X-Tenant-Id: {{tenantB}}
+  Idempotency-Key: {{sharedIdemKey}}
+  X-Trace-Id: {{traceId}}
+}
+
+body:json {
+  {
+    "customer_ref": "cust_beta_77",
+    "amount_cents": 29900,
+    "currency": "USD"
+  }
+}

@@ -1,0 +1,16 @@
+meta {
+  name: 05 List Orders Page 1
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}{{apiPrefix}}/orders?limit=5
+  body: none
+  auth: none
+}
+
+headers {
+  X-Tenant-Id: {{tenantA}}
+  X-Trace-Id: {{traceId}}
+}

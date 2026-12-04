@@ -1,0 +1,23 @@
+meta {
+  name: 06 Dispatch Webhook
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}{{apiPrefix}}/webhooks/dispatch
+  body: json
+  auth: none
+}
+
+headers {
+  X-Tenant-Id: {{tenantA}}
+  X-Trace-Id: {{traceId}}
+}
+
+body:json {
+  {
+    "order_uid": "ord_seed_012",
+    "event_type": "order.confirmed"
+  }
+}

@@ -1,0 +1,11 @@
+meta {
+  name: 07 Inspect Delivered Webhooks
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/mock-receiver/events?limit=10
+  body: none
+  auth: none
+}

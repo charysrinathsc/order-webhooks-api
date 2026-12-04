@@ -1,0 +1,25 @@
+meta {
+  name: 04 Replay Tenant A Mismatched Payload
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}{{apiPrefix}}/orders
+  body: json
+  auth: none
+}
+
+headers {
+  X-Tenant-Id: {{tenantA}}
+  Idempotency-Key: {{sharedIdemKey}}
+  X-Trace-Id: {{traceId}}
+}
+
+body:json {
+  {
+    "customer_ref": "cust_enterprise_01",
+    "amount_cents": 99900,
+    "currency": "USD"
+  }
+}

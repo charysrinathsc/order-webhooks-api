@@ -1,0 +1,25 @@
+meta {
+  name: 02 Create Order Tenant A
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}{{apiPrefix}}/orders
+  body: json
+  auth: none
+}
+
+headers {
+  X-Tenant-Id: {{tenantA}}
+  Idempotency-Key: {{sharedIdemKey}}
+  X-Trace-Id: {{traceId}}
+}
+
+body:json {
+  {
+    "customer_ref": "cust_enterprise_01",
+    "amount_cents": 14900,
+    "currency": "USD"
+  }
+}
